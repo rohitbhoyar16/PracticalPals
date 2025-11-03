@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical Pals - College Practical Writers</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Basic transition for modals */
+        .modal {
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s ease;
+        }
+        /* Page transition */
+        .page {
+            display: none; /* Hidden by default */
+        }
+        .page.active {
+            display: block; /* Shown when active */
+        }
+        /* View transition */
+        .view {
+            display: none; /* Hidden by default */
+        }
+        .view.active {
+            display: block; /* Shown when active */
+        }
+        
+        /* Active nav item styling */
+        .nav-item.active svg {
+            color: #2563EB; /* blue-600 */
+        }
+        .nav-item.active span {
+            color: #2563EB; /* blue-600 */
+        }
+        /* Sidebar active state */
+        .sidebar-item.active {
+            background-color: #3B82F6; /* blue-500 */
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 
+    ========================================================================
+    LANDING PAGE
+    This is the first page users see.
+    ========================================================================
+    -->
+    <div id="landing-page" class="page active">
+        <div class="min-h-screen bg-white">
+            <!-- Header -->
+            <header class="border-b">
+                <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">Practical Pals</h1>
+                    <div>
+                        <button data-modal-target="login-modal" class="text-gray-600 hover:text-blue-600 font-medium px-4 py-2 rounded-lg">Log In</button>
+                        <button data-modal-target="signup-modal" class="bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition">Sign Up</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <main class="container mx-auto px-4 py-16 sm:py-24 text-center">
+                <h2 class="text-4xl sm:text-6xl font-extrabold text-gray-900 tracking-tight">
+                    Get Your College Practicals
+                    <span class="block text-blue-600">Written by Hand.</span>
+                </h2>
+                <p class="mt-6 text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
+                    Tired of writing? Find talented writers near you to complete your practicals, assignments, and records with neat handwriting and perfect diagrams.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                    <button data-modal-target="signup-modal" data-signup-type="writer" class="bg-blue-600 text-white font-bold px-8 py-3 rounded-lg text-lg hover:bg-blue-700 transition">
+                        Become a Writer
+                    </button>
+                    <button data-modal-target="signup-modal" data-signup-type="student" class="bg-gray-100 text-gray-800 font-bold px-8 py-3 rounded-lg text-lg hover:bg-gray-200 transition border border-gray-300">
+                        Find a Writer
+                    </button>
+                </div>
+            </main>
+
+            <!-- How it Works Section -->
+            <section class="bg-gray-50 py-16 sm:py-20">
+                <div class="container mx-auto px-4">
+                    <h3 class="text-3xl font-bold text-center text-gray-900 mb-12">How It Works</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Step 1 -->
+                        <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                            <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <!-- Icon: User Search -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M18 18h-5.22"/><path d="m15 2-3.5 3.5"/><circle cx="10" cy="10" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+                            </div>
+                            <h4 class="text-xl font-semibold mb-2">1. Find Your Writer</h4>
+                            <p class="text-gray-600">Browse profiles, check handwriting samples, and use the map to find writers near your college or home.</p>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                            <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <!-- Icon: Message -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.78 4.78 0 0 0 19.78 6a4.78 4.78 0 0 0-6.22 0A4.78 4.78 0 0 0 7.34 6a4.78 4.78 0 0 0-2.4 3.78c0 4.21 3 12.21 6 12.21 1.25 0 2.5-1.06 4-1.06Z"/><path d="M12 6.82c1.5-1.48 3.5-1.48 5 0"/></svg>
+                            </div>
+                            <h4 class="text-xl font-semibold mb-2">2. Discuss & Hire</h4>
+                            <p class="text-gray-600">Use our secure chat to discuss rates, deadlines, and specifics. Hire when you're ready.</p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                            <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <!-- Icon: Check Circle -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <h4 class="text-xl font-semibold mb-2">3. Get Your Work Done</h4>
+                            <p class="text-gray-600">Receive your completed practicals, review the work, and leave a rating for your writer.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 
+    ========================================================================
+    MAIN APPLICATION (SPA - Single Page App)
+    This is hidden until the user logs in.
+    ========================================================================
+    -->
+    <div id="main-app-page" class="page">
+        <div class="flex h-screen bg-gray-100">
+            
+            <!-- Sidebar (Desktop) -->
+            <aside class="hidden md:flex md:flex-col md:w-64 bg-gray-800 text-gray-300">
+                <div class="flex items-center justify-center h-16 bg-gray-900">
+                    <span class="text-white text-xl font-bold">Practical Pals</span>
+                </div>
+                <nav class="flex-1 px-2 py-4 space-y-2">
+                    <a href="#" class="flex items-center px-4 py-2 rounded-lg hover:bg-gray-700 hover:text-white sidebar-item active" data-view-target="home-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        For You
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-2 rounded-lg hover:bg-gray-700 hover:text-white sidebar-item" data-view-target="map-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Near Me
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-2 rounded-lg hover:bg-gray-700 hover:text-white sidebar-item" data-view-target="community-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Community
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-2 rounded-lg hover:bg-gray-700 hover:text-white sidebar-item" data-view-target="messages-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.78 4.78 0 0 0 19.78 6a4.78 4.78 0 0 0-6.22 0A4.78 4.78 0 0 0 7.34 6a4.78 4.78 0 0 0-2.4 3.78c0 4.21 3 12.21 6 12.21 1.25 0 2.5-1.06 4-1.06Z"/><path d="M12 6.82c1.5-1.48 3.5-1.48 5 0"/></svg>
+                        Messages
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-2 rounded-lg hover:bg-gray-700 hover:text-white sidebar-item" data-view-target="profile-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Profile
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                
+                <!-- Top Header (Mobile) -->
+                <header class="md:hidden flex justify-between items-center bg-white p-4 shadow-md">
+                    <h1 class="text-xl font-bold text-blue-600">Practical Pals</h1>
+                    <div class="flex items-center space-x-4">
+                        <button>
+                            <!-- Icon: Search -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-gray-600"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                        <img src="https://placehold.co/40x40/E2E8F0/333?text=Me" alt="My Profile" class="w-8 h-8 rounded-full" data-view-target="profile-view">
+                    </div>
+                </header>
+
+                <!-- Scrollable Content -->
+                <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-4 md:p-8">
+                    
+                    <!-- 
+                    ====================================================
+                    VIEW: For You / Home
+                    ====================================================
+                    -->
+                    <div id="home-view" class="view active">
+                        <h2 class="text-2xl font-semibold text-gray-800 mb-6">For You</h2>
+                        <div class="max-w-2xl mx-auto space-y-6">
+                            <!-- Post 1 -->
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                                <div class="p-4">
+                                    <div class="flex items-center space-x-3 mb-4">
+                                        <img src="https://placehold.co/40x40/FCA5A5/450A0A?text=AW" alt="Writer" class="w-10 h-10 rounded-full">
+                                        <div>
+                                            <a href="#" class="font-semibold text-gray-800 hover:underline" data-view-target="profile-view">AaravWrites</a>
+                                            <p class="text-xs text-gray-500">Posted 2h ago</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-700 mb-4">Just uploaded new samples of my chemistry diagrams. Check them out on my profile! Open for new projects. 🧪🔬</p>
+                                    <img src="https://placehold.co/600x400/E0E7FF/1E3A8A?text=Handwriting+Sample" alt="Handwriting Sample" class="rounded-lg w-full">
+                                </div>
+                                <div class="px-4 py-3 bg-gray-50 border-t flex justify-between">
+                                    <button class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3Z"/></svg>
+                                        <span>Like</span>
+                                    </button>
+                                    <button class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                        <span>Comment</span>
+                                    </button>
+                                    <button class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                                        <span>Share</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Post 2 -->
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                                <div class="p-4">
+                                    <div class="flex items-center space-x-3 mb-4">
+                                        <img src="https://placehold.co/40x40/A5F3FC/0E7490?text=RK" alt="Student" class="w-10 h-10 rounded-full">
+                                        <div>
+                                            <a href="#" class="font-semibold text-gray-800 hover:underline">RohanK</a>
+                                            <p class="text-xs text-gray-500">Posted 5h ago</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-700">Looking for someone to write a 50-page physics practical near Pune. Deadline is next week! Any recommendations?</p>
+                                </div>
+                                <div class="px-4 py-3 bg-gray-50 border-t flex justify-between">
+                                    <button class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3Z"/></svg>
+                                        <span>Like</span>
+                                    </button>
+                                    <button class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                        <span>Comment</span>
+                                    </button>
+                                    <button class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                                        <span>Share</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 
+                    ====================================================
+                    VIEW: Map
+                    ====================================================
+                    -->
+                    <div id="map-view" class="view">
+                        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Writers Near Me</h2>
+                        <div class="bg-white rounded-lg shadow-md h-[calc(100vh-200px)] flex items-center justify-center">
+                            <!-- This would be replaced by a real map library like Leaflet or Google Maps -->
+                            <div class="text-center p-8">
+                                <img src="https://placehold.co/1200x800/e2e8f0/64748b?text=Map+Feature+Coming+Soon" alt="Map Placeholder" class="rounded-lg shadow-inner max-w-full h-auto">
+                                <p class="mt-4 text-gray-600">This area will show an interactive map of writers in your location.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 
+                    ====================================================
+                    VIEW: Community
+                    ====================================================
+                    -->
+                    <div id="community-view" class="view">
+                        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Community Hub</h2>
+                        <div class="max-w-3xl mx-auto space-y-4">
+                            <!-- Community Post 1 -->
+                            <div class="bg-white rounded-lg shadow-md p-4">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <img src="https://placehold.co/40x40/FDBA74/7C2D12?text=S" alt="User" class="w-10 h-10 rounded-full">
+                                    <div>
+                                        <a href="#" class="font-semibold text-gray-800 hover:underline">StudentLife</a>
+                                        <p class="text-xs text-gray-500">in <span class="font-medium text-blue-600">#General</span> • 1d ago</p>
+                                    </div>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Question: Best pens for diagrams?</h3>
+                                <p class="text-gray-700">Writers, what pens do you recommend for diagrams that don't smudge and look professional? (e.g., Micron, Staedtler?)</p>
+                                <div class="mt-3 text-sm text-gray-500">12 Comments</div>
+                            </div>
+                            <!-- Community Post 2 -->
+                            <div class="bg-white rounded-lg shadow-md p-4">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <img src="https://placehold.co/40x40/BAE6FD/0C4A6E?text=PJ" alt="User" class="w-10 h-10 rounded-full">
+                                    <div>
+                                        <a href="#" class="font-semibold text-gray-800 hover:underline">PriyaJ</a>
+                                        <p class="text-xs text-gray-500">in <span class="font-medium text-blue-600">#SubjectHelp</span> • 3d ago</p>
+                                    </div>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Help! Need complex Botany diagrams</h3>
+                                <p class="text-gray-700">I have a biology practical with some very complex botanical diagrams. Are there any writers who specialize in this?</p>
+                                <div class="mt-3 text-sm text-gray-500">5 Comments</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 
+                    ====================================================
+                    VIEW: Messages
+                    ====================================================
+                    -->
+                    <div id="messages-view" class="view">
+                        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Messages</h2>
+                        <div class="bg-white rounded-lg shadow-md h-[calc(100vh-200px)] flex">
+                            <!-- Conversation List -->
+                            <div class="w-1/3 border-r border-gray-200 overflow-y-auto no-scrollbar">
+                                <div class="p-4 border-b">
+                                    <input type="text" placeholder="Search messages..." class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <ul>
+                                    <!-- Active Conversation -->
+                                    <li class="bg-blue-50 border-r-4 border-blue-500">
+                                        <a href="#" class="flex items-center p-4 space-x-3">
+                                            <img src="https://placehold.co/40x40/FCA5A5/450A0A?text=AW" alt="Writer" class="w-10 h-10 rounded-full">
+                                            <div>
+                                                <h4 class="font-semibold text-gray-900">AaravWrites</h4>
+                                                <p class="text-sm text-gray-600 truncate">Sure, I can do that by Friday.</p>
+                                            </div>
+                                            <span class="text-xs text-gray-400 ml-auto">10:30 AM</span>
+                                        </a>
+                                    </li>
+                                    <!-- Other Conversation -->
+                                    <li>
+                                        <a href="#" class="flex items-center p-4 space-x-3 hover:bg-gray-50">
+                                            <img src="https://placehold.co/40x40/FDBA74/7C2D12?text=S" alt="Writer" class="w-10 h-10 rounded-full">
+                                            <div>
+                                                <h4 class="font-semibold text-gray-900">SnehaDraws</h4>
+                                                <p class="text-sm text-gray-500 truncate">What's your budget per diagram?</p>
+                                            </div>
+                                            <span class="text-xs text-gray-400 ml-auto">Yesterday</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Chat Window -->
+                            <div class="w-2/3 flex flex-col">
+                                <!-- Chat Header -->
+                                <div class="p-4 border-b flex items-center space-x-3 bg-gray-50">
+                                    <img src="https://placehold.co/40x40/FCA5A5/450A0A?text=AW" alt="Writer" class="w-10 h-10 rounded-full">
+                                    <h3 class="font-semibold text-gray-800">AaravWrites</h3>
+                                </div>
+                                <!-- Chat Body -->
+                                <div class="flex-1 p-4 space-y-4 overflow-y-auto bg-gray-100">
+                                    <!-- Their Message -->
+                                    <div class="flex">
+                                        <div class="bg-white text-gray-800 p-3 rounded-lg max-w-xs">
+                                            <p>Hi! I saw your request. I can definitely help with your physics practical.</p>
+                                            <span class="text-xs text-gray-400 block text-right mt-1">10:28 AM</span>
+                                        </div>
+                                    </div>
+                                    <!-- My Message -->
+                                    <div class="flex justify-end">
+                                        <div class="bg-blue-600 text-white p-3 rounded-lg max-w-xs">
+                                            <p>That's great! It's about 50 pages. What are your rates?</p>
+                                            <span class="text-xs text-blue-100 block text-right mt-1">10:29 AM</span>
+                                        </div>
+                                    </div>
+                                    <!-- Their Message -->
+                                    <div class="flex">
+                                        <div class="bg-white text-gray-800 p-3 rounded-lg max-w-xs">
+                                            <p>My rate is ₹20 per page and ₹50 per diagram. I can do it all for a flat ₹1500. Sure, I can do that by Friday.</p>
+                                            <span class="text-xs text-gray-400 block text-right mt-1">10:30 AM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Chat Input -->
+                                <div class="p-4 bg-white border-t">
+                                    <div class="flex space-x-3">
+                                        <input type="text" placeholder="Type your message..." class="flex-1 px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <button class="bg-blue-600 text-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                                            <!-- Icon: Send -->
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 
+                    ====================================================
+                    VIEW: Writer Profile (This can also be the user's own profile)
+                    ====================================================
+                    -->
+                    <div id="profile-view" class="view">
+                        <div class="max-w-4xl mx-auto">
+                            <!-- Cover Photo -->
+                            <div class="h-48 md:h-64 bg-gray-200 rounded-t-lg" style="background-image: url('https://placehold.co/1000x300/BFDBFE/1E40AF?text=Cover+Photo'); background-size: cover; background-position: center;"></div>
+                            
+                            <!-- Profile Header -->
+                            <div class="bg-white p-6 rounded-b-lg shadow-md">
+                                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between -mt-20 sm:-mt-24">
+                                    <img src="https://placehold.co/128x128/FCA5A5/450A0A?text=AW" alt="AaravWrites" class="w-32 h-32 rounded-full border-4 border-white shadow-lg">
+                                    <div class="mt-4 sm:mt-0 flex space-x-2">
+                                        <button class="bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition">Message</button>
+                                        <button class="bg-gray-200 text-gray-800 font-medium px-4 py-2 rounded-lg hover:bg-gray-300 transition">Request Work</button>
+                                        <!-- <button class="bg-gray-200 text-gray-800 font-medium px-4 py-2 rounded-lg hover:bg-gray-300 transition">Edit Profile</button> -->
+                                    </div>
+                                </div>
+                                
+                                <h2 class="text-3xl font-bold text-gray-900 mt-4">AaravWrites</h2>
+                                <p class="text-md text-gray-500">@aarav_writes</p>
+                                
+                                <div class="flex items-center mt-2">
+                                    <div class="flex text-yellow-400">
+                                        <!-- Stars -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-gray-300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    </div>
+                                    <span class="ml-2 text-gray-600 text-sm">(4.2 from 28 reviews)</span>
+                                </div>
+                                
+                                <p class="text-gray-700 mt-4">
+                                    Engineering student with a passion for neat handwriting. Specializing in Physics, Chemistry, and Engineering diagrams. 5+ years of experience.
+                                </p>
+                            </div>
+                            
+                            <!-- Profile Content: Rates, Samples, Reviews -->
+                            <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                <!-- Left Column: Rates & Info -->
+                                <div class="lg:col-span-1 space-y-6">
+                                    <div class="bg-white p-6 rounded-lg shadow-md">
+                                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Rates</h3>
+                                        <ul class="space-y-3 text-gray-700">
+                                            <li class="flex justify-between">
+                                                <span>Per Page (A4)</span>
+                                                <span class="font-medium text-gray-900">₹20</span>
+                                            </li>
+                                            <li class="flex justify-between">
+                                                <span>Per Diagram (Simple)</span>
+                                                <span class="font-medium text-gray-900">₹50</span>
+                                            </li>
+                                            <li class="flex justify-between">
+                                                <span>Per Diagram (Complex)</span>
+                                                <span class="font-medium text-gray-900">₹100+</span>
+                                            </li>
+                                            <li class="flex justify-between">
+                                                <span>Full Record (Custom)</span>
+                                                <span class="font-medium text-blue-600">Contact</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white p-6 rounded-lg shadow-md">
+                                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Info</h3>
+                                        <ul class="space-y-2 text-gray-700">
+                                            <li class="flex items-center space-x-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-gray-500"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                                <span>Located near <strong>Pune University</strong></span>
+                                            </li>
+                                            <li class="flex items-center space-x-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-gray-500"><path d="m16 6 4 4-10 10H6v-4L16 6Z"/><path d="M17.5 2.5a2.12 2.12 0 0 1 3 3L18 8l-4-4 2.5-2.5Z"/></svg>
+                                                <span>Subjects: Physics, Chemistry</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <!-- Right Column: Samples & Reviews -->
+                                <div class="lg:col-span-2 space-y-8">
+                                    <!-- Handwriting Samples -->
+                                    <div class="bg-white p-6 rounded-lg shadow-md">
+                                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Handwriting & Diagram Samples</h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                            <img src="https://placehold.co/300x400/E0E7FF/1E3A8A?text=Sample+1" alt="Sample 1" class="rounded-lg w-full h-auto object-cover aspect-[3/4] cursor-pointer hover:opacity-80 transition">
+                                            <img src="https://placehold.co/300x400/E0E7FF/1E3A8A?text=Sample+2" alt="Sample 2" class="rounded-lg w-full h-auto object-cover aspect-[3/4] cursor-pointer hover:opacity-80 transition">
+                                            <img src="https://placehold.co/300x400/E0E7FF/1E3A8A?text=Sample+3" alt="Sample 3" class="rounded-lg w-full h-auto object-cover aspect-[3/4] cursor-pointer hover:opacity-80 transition">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Reviews -->
+                                    <div class="bg-white p-6 rounded-lg shadow-md">
+                                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Reviews (28)</h3>
+                                        <!-- Review 1 -->
+                                        <div class="border-b py-4">
+                                            <div class="flex items-center mb-2">
+                                                <img src="https://placehold.co/40x40/A5F3FC/0E7490?text=RK" alt="RohanK" class="w-10 h-10 rounded-full mr-3">
+                                                <div>
+                                                    <h4 class="font-semibold text-gray-800">RohanK</h4>
+                                                    <div class="flex text-yellow-400">
+                                                        <!-- 5 Stars -->
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-700">Aarav saved me! My practical was done in 2 days and the handwriting was better than mine. A+ work.</p>
+                                        </div>
+                                        <!-- Review 2 -->
+                                        <div class="py-4">
+                                            <div class="flex items-center mb-2">
+                                                <img src="https://placehold.co/40x40/FDBA74/7C2D12?text=S" alt="Sneha" class="w-10 h-10 rounded-full mr-3">
+                                                <div>
+                                                    <h4 class="font-semibold text-gray-800">Sneha</h4>
+                                                    <div class="flex text-yellow-400">
+                                                        <!-- 4 Stars -->
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-gray-300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-700">Good work, but was one day late. The diagrams were very neat though.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </main>
+
+                <!-- Bottom Navigation (Mobile) -->
+                <nav class="md:hidden grid grid-cols-5 gap-4 fixed bottom-0 left-0 right-0 bg-white p-3 border-t shadow-inner">
+                    <a href="#" class="flex flex-col items-center text-gray-600 hover:text-blue-600 nav-item active" data-view-target="home-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span class="text-xs font-medium">For You</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center text-gray-600 hover:text-blue-600 nav-item" data-view-target="map-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span class="text-xs font-medium">Near Me</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center text-gray-600 hover:text-blue-600 nav-item" data-view-target="community-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span class="text-xs font-medium">Community</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center text-gray-600 hover:text-blue-600 nav-item" data-view-target="messages-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.78 4.78 0 0 0 19.78 6a4.78 4.78 0 0 0-6.22 0A4.78 4.78 0 0 0 7.34 6a4.78 4.78 0 0 0-2.4 3.78c0 4.21 3 12.21 6 12.21 1.25 0 2.5-1.06 4-1.06Z"/><path d="M12 6.82c1.5-1.48 3.5-1.48 5 0"/></svg>
+                        <span class="text-xs font-medium">Messages</span>
+                    </a>
+                    <a href="#" data-page-target="landing-page" class="flex flex-col items-center text-gray-600 hover:text-blue-600 nav-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <span class="text-xs font-medium">Logout</span>
+                    </a>
+                </nav>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 
+    ========================================================================
+    MODALS (Login & Signup)
+    ========================================================================
+    -->
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50 invisible opacity-0">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-lg shadow-xl transform scale-95">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Log In to Practical Pals</h3>
+                <button data-modal-close="login-modal" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <button class="w-full flex items-center justify-center py-2.5 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition mb-4">
+                <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48px" height="48px"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C39.712,34.464,44,28.764,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+                <span class="font-medium text-gray-700">Continue with Google</span>
+            </button>
+            
+            <div class="flex items-center my-4">
+                <hr class="flex-1 border-gray-300">
+                <span class="px-2 text-sm text-gray-500">OR</span>
+                <hr class="flex-1 border-gray-300">
+            </div>
+
+            <form action="#" class="space-y-4" onsubmit="event.preventDefault(); loginUser();">
+                <div>
+                    <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="login-email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="you@example.com" required>
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="login-password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white font-medium py-3 rounded-lg hover:bg-blue-700 transition">Log In</button>
+            </form>
+            <p class="text-sm text-center text-gray-600 mt-6">
+                Don't have an account? 
+                <button data-modal-target="signup-modal" data-modal-close="login-modal" class="font-medium text-blue-600 hover:underline">Sign up</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50 invisible opacity-0">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-lg shadow-xl transform scale-95">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Sign Up for Practical Pals</h3>
+                <button data-modal-close="signup-modal" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <button class="w-full flex items-center justify-center py-2.5 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition mb-4">
+                <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48px" height="48px"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C39.712,34.464,44,28.764,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+                <span class="font-medium text-gray-700">Continue with Google</span>
+            </button>
+            
+            <div class="flex items-center my-4">
+                <hr class="flex-1 border-gray-300">
+                <span class="px-2 text-sm text-gray-500">OR</span>
+                <hr class="flex-1 border-gray-300">
+            </div>
+
+            <form action="#" class="space-y-4" onsubmit="event.preventDefault(); loginUser();">
+                <!-- User Type Toggle -->
+                <div class="grid grid-cols-2 gap-2 rounded-lg p-1 bg-gray-100">
+                    <label class="flex justify-center items-center px-4 py-2 rounded-md cursor-pointer text-sm font-medium transition user-type-toggle active" data-user-type="student">
+                        <input type="radio" name="user-type" value="student" class="sr-only" checked>
+                        I'm a Student
+                    </label>
+                    <label class="flex justify-center items-center px-4 py-2 rounded-md cursor-pointer text-sm font-medium transition user-type-toggle" data-user-type="writer">
+                        <input type="radio" name="user-type" value="writer" class="sr-only">
+                        I'm a Writer
+                    </label>
+                </div>
+                <style>
+                    .user-type-toggle { color: #4B5563; /* gray-600 */ }
+                    .user-type-toggle.active { background-color: white; color: #111827; /* gray-900 */ box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1); }
+                </style>
+
+
+                <div>
+                    <label for="signup-username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <input type="text" id="signup-username" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your_unique_username" required>
+                </div>
+                <div>
+                    <label for="signup-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="signup-email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="you@example.com" required>
+                </div>
+                <div>
+                    <label for="signup-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="signup-password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white font-medium py-3 rounded-lg hover:bg-blue-700 transition">Create Account</button>
+            </form>
+            <p class="text-sm text-center text-gray-600 mt-6">
+                Already have an account? 
+                <button data-modal-target="login-modal" data-modal-close="signup-modal" class="font-medium text-blue-600 hover:underline">Log in</button>
+            </p>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Page Navigation ---
+            function showPage(pageId) {
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                document.getElementById(pageId)?.classList.add('active');
+            }
+
+            // --- View Navigation (within Main App) ---
+            function showView(viewId) {
+                document.querySelectorAll('.view').forEach(view => {
+                    view.classList.remove('active');
+                });
+                document.getElementById(viewId)?.classList.add('active');
+                
+                // Update active state for nav items
+                document.querySelectorAll('.nav-item, .sidebar-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.dataset.viewTarget === viewId) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            // --- Modal Control ---
+            function openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('invisible', 'opacity-0');
+                    modal.querySelector('.modal-content').classList.remove('scale-95');
+                }
+            }
+
+            function closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('opacity-0');
+                    modal.querySelector('.modal-content').classList.add('scale-95');
+                    setTimeout(() => modal.classList.add('invisible'), 250);
+                }
+            }
+            
+            // --- Simulated Login ---
+            window.loginUser = function() {
+                closeModal('login-modal');
+                closeModal('signup-modal');
+                showPage('main-app-page');
+                showView('home-view');
+            }
+
+            // --- Event Listeners ---
+            document.body.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-modal-target], [data-modal-close], [data-page-target], [data-view-target]');
+                if (!target) return;
+
+                // Modal Openers
+                if (target.dataset.modalTarget) {
+                    e.preventDefault();
+                    openModal(target.dataset.modalTarget);
+                    
+                    // Special logic for "Become a Writer" button
+                    if(target.dataset.signupType === 'writer') {
+                        document.querySelector('label[data-user-type="writer"]').click();
+                    } else if (target.dataset.signupType === 'student') {
+                        document.querySelector('label[data-user-type="student"]').click();
+                    }
+                    
+                    // Handle switching between login/signup
+                    if (target.dataset.modalClose) {
+                        closeModal(target.dataset.modalClose);
+                    }
+                }
+                
+                // Modal Closers
+                if (target.dataset.modalClose && !target.dataset.modalTarget) {
+                    e.preventDefault();
+                    closeModal(target.dataset.modalClose);
+                }
+
+                // Page Changers
+                if (target.dataset.pageTarget) {
+                    e.preventDefault();
+                    showPage(target.dataset.pageTarget);
+                }
+                
+                // View Changers (for SPA)
+                if (target.dataset.viewTarget) {
+                    e.preventDefault();
+                    showView(target.dataset.viewTarget);
+                }
+            });
+            
+            // Close modal on outside click
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', e => {
+                    if (e.target === modal) {
+                        closeModal(modal.id);
+                    }
+                });
+            });
+
+            // Signup Form Toggle
+            document.querySelectorAll('.user-type-toggle').forEach(label => {
+                label.addEventListener('click', () => {
+                    document.querySelectorAll('.user-type-toggle').forEach(l => l.classList.remove('active'));
+                    label.classList.add('active');
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
